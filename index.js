@@ -14,8 +14,7 @@ app.get("/", (req, res, next) => {
 
 io.on('connection', (socket)=>{
   socket.on("msgFromFrontend", (msg)=>{
-    console.log(msg);
-    io.emit("msgFromBackend", "Message from the backend")
+    io.emit("msgFromBackend", msg)
   })
 })
 
