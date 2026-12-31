@@ -9,5 +9,14 @@
     <div>
         Hello
     </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        socket.emit("msgFromFrontend", "Message from the frontend")
+        socket.on("msgFromBackend", (msg)=>{
+            console.log(msg)
+        })
+    </script>
 </body>
 </html>
